@@ -1,0 +1,41 @@
+Build a full-stack MVP prototype for a document question-answering system using React for the frontend and Node.js (Express) for the backend. The system should include the following features:
+
+1. **Frontend (React):**
+   - A visually appealing and interactive drag-and-drop file upload area.
+   - A dropdown menu that shows the last 10 uploaded files, allowing the user to select any of them.
+   - Display a loading indicator while a file is uploading.
+   - Show a chat interface where the user can ask questions about the uploaded document.
+   - Display answers in a concise, summarized format.
+   - Below each answer, display a **References** section:
+     - If the answer comes from the uploaded document, show the exact text snippet from the document.
+     - If the answer comes from the model's general knowledge, label it as "Model's own data".
+
+2. **Backend (Node.js/Express):**
+   - Accept file uploads and store them locally in a folder.
+   - Maintain only the last 10 uploaded files locally, older files should be deleted automatically.
+   - Serve the list of the last 10 uploaded files to the frontend for the dropdown.
+   - Handle large file uploads gracefully, and inform the frontend if upload fails or succeeds.
+   - Integrate a **Hugging Face RAG-based model** (provide an example using their API with API token):
+     - The model should be able to read PDF, DOCX, and image files.
+     - Implement OCR (using Tesseract or Hugging Face pipelines) for image-based files.
+     - Use RAG (retrieval-augmented generation) to answer questions contextually based on uploaded documents.
+     - Return the answer along with the source snippet for references.
+
+3. **General Requirements:**
+   - No database; local storage only.
+   - When the user exits the chat, the conversation disappears, but uploaded files persist (up to 10 files).
+   - Provide clear folder structure for frontend and backend.
+   - Use modern React styling (Tailwind or MUI) to make the UI look good.
+   - Include instructions for where to put the Hugging Face API key and how to run the project.
+   - Ensure error handling for failed uploads, model API errors, and unsupported file types.
+
+Generate all necessary code including:
+- `frontend` React app
+- `backend` Node.js/Express server
+- File upload handling
+- Hugging Face RAG integration
+- OCR processing
+- Example environment variables file (`.env`) for API keys
+- README with setup instructions
+
+Make the frontend responsive and interactive, and the backend lightweight and easy to run locally. Avoid unnecessary dependencies and keep it focused on the MVP.
